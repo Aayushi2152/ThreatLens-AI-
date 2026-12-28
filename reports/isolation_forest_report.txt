@@ -1,0 +1,23 @@
+THREATLENS AI - ISOLATION FOREST RESULTS
+============================================================
+Accuracy: 0.852830
+Precision: 0.742347
+Recall: 0.372296
+F1 Score: 0.495895
+ROC-AUC: 0.763223
+
+Classification Report:
+              precision    recall  f1-score   support
+
+      BENIGN       0.86      0.97      0.91    457713
+      ATTACK       0.74      0.37      0.50    110474
+
+    accuracy                           0.85    568187
+   macro avg       0.80      0.67      0.70    568187
+weighted avg       0.84      0.85      0.83    568187
+
+Confusion Matrix:
+[[443438  14275]
+ [ 69345  41129]]
+Training Time: 3.57 seconds
+Inference Time: 15.57 seconds

@@ -1,0 +1,47 @@
+======================================================================
+THREATLENS AI - THREAT INVESTIGATION REPORT
+======================================================================
+
+Investigation Time: 2026-12-25T09:01:14.280123+00:00
+Record ID: 889
+Predicted Class: BENIGN
+Threat Category: BENIGN TRAFFIC / ANOMALOUS ACTIVITY
+Model Confidence: 1.000000
+Anomaly Score: 0.146618
+Is Anomalous: True
+Unified Assessment: ANOMALOUS_BENIGN_CLASSIFICATION
+Investigation Priority: REVIEW
+
+----------------------------------------------------------------------
+TOP 10 SHAP CONTRIBUTIONS
+----------------------------------------------------------------------
+Init_Win_bytes_forward: Value=65535.000000, SHAP=+3.161007
+Active Mean: Value=5128973.000000, SHAP=+1.055761
+Active Min: Value=5128973.000000, SHAP=+0.887562
+Destination Port: Value=443.000000, SHAP=+0.856924
+Init_Win_bytes_backward: Value=1274.000000, SHAP=+0.730099
+Fwd Packet Length Max: Value=405.000000, SHAP=+0.621342
+Idle Std: Value=0.000000, SHAP=-0.509776
+Bwd Packet Length Std: Value=814.314819, SHAP=+0.474544
+Average Packet Size: Value=1221.863159, SHAP=+0.323494
+Active Max: Value=5128973.000000, SHAP=+0.313906
+
+----------------------------------------------------------------------
+INVESTIGATION RECOMMENDATIONS
+----------------------------------------------------------------------
+1. Investigate the anomalous traffic pattern.
+2. Compare the record with established benign traffic baselines.
+3. Determine whether the anomaly has a legitimate operational explanation.
+4. Do not automatically classify this record as malicious; investigate the anomaly.
+5. Include this record in the analyst investigation queue.
+6. Do not automatically block traffic based solely on this model output.
+
+----------------------------------------------------------------------
+ANALYST NOTES
+----------------------------------------------------------------------
+SHAP values describe feature contributions to the selected model output. They do not establish causation or independently prove malicious activity.
+Model confidence represents confidence in the predicted class, not the probability that traffic is safe.
+Anomaly detection indicates deviation from learned benign patterns and does not independently prove an attack.
+This report is a decision-support artifact. Human analyst validation is required.
+
+======================================================================

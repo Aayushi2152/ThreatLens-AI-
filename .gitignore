@@ -1,0 +1,99 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Node.js / Next.js
+node_modules/
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Frontend local environment
+frontend/.env.local
+frontend/.env.*.local
+
+# Datasets (large source and processed files)
+data/raw/
+data/processed/
+*.parquet
+*.feather
+
+# Trained models and generated binary artifacts
+artifacts/*.pkl
+artifacts/*.joblib
+artifacts/*.model
+artifacts/*.ubj
+artifacts/*.bin
+
+# Temporary test uploads
+api/invalid_test.csv
+api/test_sample.csv
+api/test_attack_sample.csv
+
+# Generated large analysis outputs
+reports/unified_detection_results.csv
+reports/risk_scoring_results.csv
+reports/mitre_mapping_results.csv
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# Ignore all trained model artifacts by default
+artifacts/*.pkl
+artifacts/*.joblib
+artifacts/*.model
+artifacts/*.ubj
+artifacts/*.bin
+
+# Keep only the runtime artifacts required by the API
+!artifacts/xgboost_grouped.pkl
+!artifacts/isolation_forest.pkl
+!artifacts/xgboost_grouped_label_encoder.pkl
+!artifacts/xgboost_grouped_feature_columns.pkl
+!artifacts/grouped_preprocessor.pkl
+!artifacts/isolation_forest_feature_columns.pkl
+
+# Test coverage
+coverage/
+
+
+# Temporary API validation data
+api/test_invalid.csv
+
+# Large generated analysis datasets
+reports/mitre_attack_mapping.csv
+reports/isolation_forest_predictions.csv
+reports/ambiguous_records.csv.gz
+reports/conflicting_labels_sample.csv
+
+
+# Generated framework instructions
+frontend/AGENTS.md

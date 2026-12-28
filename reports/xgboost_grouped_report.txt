@@ -1,0 +1,32 @@
+THREATLENS AI - GROUP-AWARE XGBOOST
+
+                            precision    recall  f1-score   support
+
+                    BENIGN     0.9997    0.9996    0.9997    457713
+                       Bot     0.8725    0.7758    0.8213       397
+                      DDoS     1.0000    0.9999    0.9999     25603
+             DoS GoldenEye     0.9951    0.9937    0.9944      2059
+                  DoS Hulk     0.9991    0.9996    0.9993     45268
+          DoS Slowhttptest     0.9860    0.9925    0.9892      1062
+             DoS slowloris     0.9941    0.9966    0.9954      1184
+               FTP-Patator     1.0000    0.9979    0.9990      1452
+                Heartbleed     1.0000    1.0000    1.0000         2
+              Infiltration     1.0000    0.7143    0.8333         7
+                  PortScan     0.9973    0.9997    0.9985     31644
+               SSH-Patator     1.0000    0.9993    0.9996      1361
+  Web Attack - Brute Force     0.7485    0.8405    0.7919       301
+Web Attack - SQL Injection     1.0000    0.7500    0.8571         4
+          Web Attack - XSS     0.4828    0.3231    0.3871       130
+
+                  accuracy                         0.9992    568187
+                 macro avg     0.9383    0.8922    0.9111    568187
+              weighted avg     0.9992    0.9992    0.9992    568187
+
+Overall Metrics
+Accuracy: 0.999183
+Macro Precision: 0.938335
+Macro Recall: 0.892170
+Macro F1: 0.911052
+Weighted F1: 0.999160
+Training Time: 28008.57 seconds
+Inference Time: 12.8193 seconds
