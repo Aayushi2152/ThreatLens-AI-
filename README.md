@@ -201,48 +201,47 @@ Dataset preparation included:
 
 The CIC-IDS2017 dataset is not included in this repository. Obtain it from the official Canadian Institute for Cybersecurity dataset source and follow its applicable terms.
 
-## Project Structure
 
-```text
+## Project Structure 
+
+
 ThreatLens-AI/
-â”‚
-â”œâ”€â”€ api/
-â”‚   â””â”€â”€ main.py
-â”‚
-â”œâ”€â”€ artifacts/
-â”‚   â”œâ”€â”€ xgboost_grouped.pkl
-â”‚   â”œâ”€â”€ isolation_forest.pkl
-â”‚   â”œâ”€â”€ xgboost_grouped_label_encoder.pkl
-â”‚   â”œâ”€â”€ xgboost_grouped_feature_columns.pkl
-â”‚   â”œâ”€â”€ isolation_forest_feature_columns.pkl
-â”‚   â””â”€â”€ grouped_preprocessor.pkl
-â”‚
-â”œâ”€â”€ frontend/
-â”‚   â”œâ”€â”€ src/
-â”‚   â”‚   â””â”€â”€ app/
-â”‚   â”‚       â”œâ”€â”€ page.tsx
-â”‚   â”‚       â”œâ”€â”€ layout.tsx
-â”‚   â”‚       â””â”€â”€ globals.css
-â”‚   â”œâ”€â”€ package.json
-â”‚   â””â”€â”€ package-lock.json
-â”‚
-â”œâ”€â”€ reports/
-â”‚   â”œâ”€â”€ evaluation/
-â”‚   â”œâ”€â”€ model_comparison.md
-â”‚   â””â”€â”€ generalization_analysis.md
-â”‚
-â”œâ”€â”€ src/
-â”‚   â”œâ”€â”€ analyst/
-â”‚   â”œâ”€â”€ evaluation/
-â”‚   â”œâ”€â”€ explainability/
-â”‚   â”œâ”€â”€ models/
-â”‚   â””â”€â”€ preprocessing/
-â”‚
-â”œâ”€â”€ .gitignore
-â”œâ”€â”€ requirements.txt
-â””â”€â”€ README.md
-```
-
+|
++-- api/
+|   +-- main.py
+|
++-- artifacts/
+|   +-- xgboost_grouped.pkl
+|   +-- isolation_forest.pkl
+|   +-- xgboost_grouped_label_encoder.pkl
+|   +-- xgboost_grouped_feature_columns.pkl
+|   +-- isolation_forest_feature_columns.pkl
+|   +-- grouped_preprocessor.pkl
+|
++-- frontend/
+|   +-- src/
+|   |   +-- app/
+|   |       +-- page.tsx
+|   |       +-- layout.tsx
+|   |       +-- globals.css
+|   +-- package.json
+|   +-- package-lock.json
+|
++-- reports/
+|   +-- evaluation/
+|   +-- model_comparison.md
+|   +-- generalization_analysis.md
+|
++-- src/
+|   +-- analyst/
+|   +-- evaluation/
+|   +-- explainability/
+|   +-- models/
+|   +-- preprocessing/
+|
++-- .gitignore
++-- requirements.txt
++-- README.md
 ## Installation and Local Setup
 
 ### Prerequisites
