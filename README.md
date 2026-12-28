@@ -6,7 +6,6 @@ ThreatLens AI is a machine-learning-powered network intrusion detection and thre
 
 The platform allows security analysts to upload network-flow CSV files and investigate suspicious network activity through an interactive web interface.
 
-> **Project status:** Working MVP. Local frontend/backend integration has been tested. Public deployment is not yet completed.
 
 ---
 
