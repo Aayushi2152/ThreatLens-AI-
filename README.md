@@ -1,4 +1,4 @@
-# ThreatLens AI
+﻿# ThreatLens AI
 
 ### Explainable AI-Powered Network Intrusion Detection & Threat Investigation Platform
 
@@ -79,7 +79,7 @@ The platform allows security analysts to upload network-flow CSV files and inves
 
 ## Machine Learning Models
 
-### 1. XGBoost — Multiclass Classification
+### 1. XGBoost â€” Multiclass Classification
 
 Trained using a group-aware train/test split to reduce the risk of duplicate network flows appearing across both sets.
 
@@ -90,7 +90,7 @@ Trained using a group-aware train/test split to reduce the risk of duplicate net
 - Learning rate: 0.1
 - Histogram-based tree construction
 
-### 2. Isolation Forest — Anomaly Detection
+### 2. Isolation Forest â€” Anomaly Detection
 
 Trained using benign training records to identify network flows that deviate from normal traffic patterns.
 
@@ -131,10 +131,10 @@ Maps supported predicted attack categories to potential MITRE ATT&CK techniques.
 
 Examples:
 
-- DDoS → T1498: Network Denial of Service
-- PortScan → T1046: Network Service Discovery
-- Brute Force → T1110: Brute Force
-- SQL Injection → T1190: Exploit Public-Facing Application
+- DDoS â†’ T1498: Network Denial of Service
+- PortScan â†’ T1046: Network Service Discovery
+- Brute Force â†’ T1110: Brute Force
+- SQL Injection â†’ T1190: Exploit Public-Facing Application
 
 Mappings are hypotheses requiring additional evidence, not confirmed attacker attribution.
 
@@ -206,42 +206,42 @@ The CIC-IDS2017 dataset is not included in this repository. Obtain it from the o
 
 ```text
 ThreatLens-AI/
-│
-├── api/
-│   └── main.py
-│
-├── artifacts/
-│   ├── xgboost_grouped.pkl
-│   ├── isolation_forest.pkl
-│   ├── xgboost_grouped_label_encoder.pkl
-│   ├── xgboost_grouped_feature_columns.pkl
-│   ├── isolation_forest_feature_columns.pkl
-│   └── grouped_preprocessor.pkl
-│
-├── frontend/
-│   ├── src/
-│   │   └── app/
-│   │       ├── page.tsx
-│   │       ├── layout.tsx
-│   │       └── globals.css
-│   ├── package.json
-│   └── package-lock.json
-│
-├── reports/
-│   ├── evaluation/
-│   ├── model_comparison.md
-│   └── generalization_analysis.md
-│
-├── src/
-│   ├── analyst/
-│   ├── evaluation/
-│   ├── explainability/
-│   ├── models/
-│   └── preprocessing/
-│
-├── .gitignore
-├── requirements.txt
-└── README.md
+â”‚
+â”œâ”€â”€ api/
+â”‚   â””â”€â”€ main.py
+â”‚
+â”œâ”€â”€ artifacts/
+â”‚   â”œâ”€â”€ xgboost_grouped.pkl
+â”‚   â”œâ”€â”€ isolation_forest.pkl
+â”‚   â”œâ”€â”€ xgboost_grouped_label_encoder.pkl
+â”‚   â”œâ”€â”€ xgboost_grouped_feature_columns.pkl
+â”‚   â”œâ”€â”€ isolation_forest_feature_columns.pkl
+â”‚   â””â”€â”€ grouped_preprocessor.pkl
+â”‚
+â”œâ”€â”€ frontend/
+â”‚   â”œâ”€â”€ src/
+â”‚   â”‚   â””â”€â”€ app/
+â”‚   â”‚       â”œâ”€â”€ page.tsx
+â”‚   â”‚       â”œâ”€â”€ layout.tsx
+â”‚   â”‚       â””â”€â”€ globals.css
+â”‚   â”œâ”€â”€ package.json
+â”‚   â””â”€â”€ package-lock.json
+â”‚
+â”œâ”€â”€ reports/
+â”‚   â”œâ”€â”€ evaluation/
+â”‚   â”œâ”€â”€ model_comparison.md
+â”‚   â””â”€â”€ generalization_analysis.md
+â”‚
+â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ analyst/
+â”‚   â”œâ”€â”€ evaluation/
+â”‚   â”œâ”€â”€ explainability/
+â”‚   â”œâ”€â”€ models/
+â”‚   â””â”€â”€ preprocessing/
+â”‚
+â”œâ”€â”€ .gitignore
+â”œâ”€â”€ requirements.txt
+â””â”€â”€ README.md
 ```
 
 ## Installation and Local Setup
@@ -255,7 +255,7 @@ ThreatLens-AI/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ThreatLens-AI.git
+git clone https://github.com/Aayushi2152/ThreatLens-AI-.git
 cd ThreatLens-AI
 ```
 
@@ -378,4 +378,5 @@ GitHub: https://github.com/Aayushi2152
 
 ---
 
-_ThreatLens AI — Turning network traffic into explainable security intelligence._
+_ThreatLens AI â€” Turning network traffic into explainable security intelligence._
+
