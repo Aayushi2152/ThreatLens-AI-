@@ -97,3 +97,6 @@ reports/conflicting_labels_sample.csv
 
 # Generated framework instructions
 frontend/AGENTS.md
+
+# Windows system files
+desktop.ini

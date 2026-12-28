@@ -78,7 +78,7 @@ The platform allows security analysts to upload network-flow CSV files and inves
 
 ## Machine Learning Models
 
-### 1. XGBoost â€” Multiclass Classification
+### 1. XGBoost — Multiclass Classification
 
 Trained using a group-aware train/test split to reduce the risk of duplicate network flows appearing across both sets.
 
@@ -89,7 +89,7 @@ Trained using a group-aware train/test split to reduce the risk of duplicate net
 - Learning rate: 0.1
 - Histogram-based tree construction
 
-### 2. Isolation Forest â€” Anomaly Detection
+### 2. Isolation Forest — Anomaly Detection
 
 Trained using benign training records to identify network flows that deviate from normal traffic patterns.
 
@@ -130,10 +130,10 @@ Maps supported predicted attack categories to potential MITRE ATT&CK techniques.
 
 Examples:
 
-- DDoS â†’ T1498: Network Denial of Service
-- PortScan â†’ T1046: Network Service Discovery
-- Brute Force â†’ T1110: Brute Force
-- SQL Injection â†’ T1190: Exploit Public-Facing Application
+- DDoS → T1498: Network Denial of Service
+- PortScan → T1046: Network Service Discovery
+- Brute Force → T1110: Brute Force
+- SQL Injection → T1190: Exploit Public-Facing Application
 
 Mappings are hypotheses requiring additional evidence, not confirmed attacker attribution.
 
@@ -143,7 +143,7 @@ Mappings are hypotheses requiring additional evidence, not confirmed attacker at
 
 Evaluation was performed on the group-aware CIC-IDS2017 test split.
 
-### XGBoost multiclass classification
+### XGBoost Multiclass Classification
 
 | Metric            |   Result |
 | ----------------- | -------: |
@@ -153,7 +153,7 @@ Evaluation was performed on the group-aware CIC-IDS2017 test split.
 | Macro F1-score    | 91.1052% |
 | Weighted F1-score | 99.9160% |
 
-### Binary attack detection
+### Binary Attack Detection
 
 | Metric           |   Result |
 | ---------------- | -------: |
@@ -189,7 +189,7 @@ Dataset preparation included:
 - Training-only imputation
 - Feature validation and transformation
 
-| Dataset property                          |     Value |
+| Dataset Property                          |     Value |
 | ----------------------------------------- | --------: |
 | Original records                          | 2,830,743 |
 | Features                                  |        78 |
@@ -218,6 +218,15 @@ ThreatLens-AI/
 |   +-- isolation_forest_feature_columns.pkl
 |   +-- grouped_preprocessor.pkl
 |
++-- docs/
+|   +-- screenshots/
+|       +-- dashboard.png
+|       +-- attack-detection-1.png
+|       +-- attack-detection-2.png
+|       +-- benign-detection-1.png
+|       +-- benign-detection-2.png
+|       +-- benign-detection-3.png
+|
 +-- frontend/
 |   +-- src/
 |   |   +-- app/
@@ -242,6 +251,8 @@ ThreatLens-AI/
 +-- .gitignore
 +-- requirements.txt
 +-- README.md
+```
+
 ## Installation and Local Setup
 
 ### Prerequisites
@@ -250,14 +261,16 @@ ThreatLens-AI/
 - Node.js and npm
 - Git
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Aayushi2152/ThreatLens-AI-.git
-cd ThreatLens-AI
+cd ThreatLens-AI-
 ```
 
-### 2. Set up Python
+### 2. Set Up Python
+
+From the project root:
 
 ```powershell
 python -m venv .venv
@@ -266,24 +279,25 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 3. Start the FastAPI backend
-
-From the project root:
+### 3. Start the FastAPI Backend
 
 ```powershell
 python -m uvicorn api.main:app --reload
 ```
 
 Backend:
+
 `http://127.0.0.1:8000`
 
 API documentation:
+
 `http://127.0.0.1:8000/docs`
 
 Health check:
+
 `http://127.0.0.1:8000/health`
 
-### 4. Configure the frontend
+### 4. Configure the Frontend
 
 Open another terminal:
 
@@ -298,7 +312,7 @@ Create `frontend/.env.local`:
 NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
 ```
 
-### 5. Start the Next.js frontend
+### 5. Start the Next.js Frontend
 
 ```powershell
 npm run dev
@@ -308,7 +322,7 @@ Open:
 
 `http://localhost:3000`
 
-### 6. Production build check
+### 6. Production Build Check
 
 ```powershell
 npm run build
@@ -337,14 +351,29 @@ Current upload limits:
 
 ## Screenshots
 
-Screenshots of the running dashboard and investigation workflow will be added here.
+### 1. Main SOC Dashboard
 
-Suggested screenshots:
+![ThreatLens AI Dashboard](docs/screenshots/dashboard.png)
 
-1. Main SOC dashboard
-2. Network detection results
-3. Threat investigation details
-4. MITRE ATT&CK candidate mapping
+### 2. Attack Detection — Sample 1
+
+![Attack Detection Sample 1](docs/screenshots/attack-detection-1.png)
+
+### 3. Attack Detection — Sample 2
+
+![Attack Detection Sample 2](docs/screenshots/attack-detection-2.png)
+
+### 4. Benign Traffic Detection — Sample 1
+
+![Benign Traffic Sample 1](docs/screenshots/benign-detection-1.png)
+
+### 5. Benign Traffic Detection — Sample 2
+
+![Benign Traffic Sample 2](docs/screenshots/benign-detection-2.png)
+
+### 6. Benign Traffic Detection — Sample 3
+
+![Benign Traffic Sample 3](docs/screenshots/benign-detection-3.png)
 
 ## Limitations and Responsible Use
 
@@ -372,9 +401,8 @@ Suggested screenshots:
 
 **Aayushi**
 
-GitHub: https://github.com/Aayushi2152
+GitHub: [Aayushi2152](https://github.com/Aayushi2152)
 
 ---
 
-_ThreatLens AI â€” Turning network traffic into explainable security intelligence._
-
+_ThreatLens AI — Turning network traffic into explainable security intelligence._
