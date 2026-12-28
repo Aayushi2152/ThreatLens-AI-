@@ -26,9 +26,32 @@ MAX_UPLOAD_BYTES = 25 * 1024 * 1024
 MAX_ROWS = 10_000
 ANOMALY_THRESHOLD = -0.034801
 
+PRODUCTION_FRONTEND_URL = (
+    "https://threatlens-2mqerka5d-aayushi2152.vercel.app"
+)
+
 sys.path.insert(0, str(ROOT_DIR))
 
 detector = None
+
+
+# ============================================================
+# CORS CONFIGURATION
+# ============================================================
+
+def get_allowed_origins():
+    origins = [
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        PRODUCTION_FRONTEND_URL,
+    ]
+
+    extra_origin = os.getenv("FRONTEND_ORIGIN", "").strip()
+
+    if extra_origin:
+        origins.append(extra_origin.rstrip("/"))
+
+    return list(dict.fromkeys(origins))
 
 
 # ============================================================
@@ -39,13 +62,13 @@ detector = None
 async def lifespan(app: FastAPI):
     global detector
 
-    # Existing detection code uses project-relative paths.
     os.chdir(ROOT_DIR)
 
     try:
         from src.models.unified_detection import UnifiedThreatDetector
 
         detector = UnifiedThreatDetector()
+
         print("\nThreatLens AI API: models loaded successfully.")
 
     except Exception as exc:
@@ -74,16 +97,12 @@ app = FastAPI(
 
 
 # ============================================================
-# CORS CONFIGURATION
-# Allows the Next.js frontend to communicate with FastAPI.
+# CORS MIDDLEWARE
 # ============================================================
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-    ],
+    allow_origins=get_allowed_origins(),
     allow_credentials=False,
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
@@ -135,7 +154,6 @@ def model_info():
 
 # ============================================================
 # RISK SCORING
-# Preserves the existing risk_scoring.py rules.
 # ============================================================
 
 def calculate_risk(record):
@@ -149,16 +167,13 @@ def calculate_risk(record):
     if not np.isfinite(confidence) or not 0 <= confidence <= 1:
         raise ValueError("Invalid model confidence.")
 
-    # Component 1: supervised classification
     classification_score = (
         0 if predicted_class == "BENIGN"
         else 40 + round(confidence * 20)
     )
 
-    # Component 2: anomaly detection
     anomaly_component = 20 if anomalous else 0
 
-    # Component 3: agreement
     agreement_score = {
         "ATTACK_AND_ANOMALY": 20,
         "SUPERVISED_ATTACK_DETECTION": 10,
@@ -166,7 +181,6 @@ def calculate_risk(record):
         "BENIGN_CLASSIFICATION": 0,
     }.get(assessment, 0)
 
-    # Component 4: investigation priority
     priority_component = {
         "HIGH": 10,
         "REVIEW": 5,
@@ -266,7 +280,6 @@ def generate_recommendation(severity):
 
 # ============================================================
 # MITRE ATT&CK CANDIDATE MAPPING
-# Reuses the existing mitre_mapper.py mapping definitions.
 # ============================================================
 
 def map_mitre(predicted_class):
@@ -328,7 +341,6 @@ def validate_uploaded_data(data: pd.DataFrame):
             "received_feature_count": len(data.columns),
         })
 
-    # Check that each feature has at least one numeric value.
     for column in detector.feature_columns:
         numeric = pd.to_numeric(data[column], errors="coerce")
 
@@ -396,10 +408,6 @@ async def predict(file: UploadFile = File(...)):
                 detail=str(exc),
             )
 
-        # ----------------------------------------------------
-        # UNIFIED MODEL DETECTION
-        # ----------------------------------------------------
-
         detection_results = detector.predict(input_data)
 
         if len(detection_results) != len(input_data):
@@ -412,7 +420,6 @@ async def predict(file: UploadFile = File(...)):
 
         for record in detection_results.to_dict(orient="records"):
 
-            # Validate numeric model outputs before serialization.
             confidence = float(record["Model_Confidence"])
             anomaly_score = float(record["Anomaly_Score"])
 
@@ -445,10 +452,6 @@ async def predict(file: UploadFile = File(...)):
                 "MITRE_ATT&CK": mitre,
             })
 
-        # ----------------------------------------------------
-        # SUMMARY
-        # ----------------------------------------------------
-
         severity_counts = {}
 
         for record in output_records:
@@ -479,21 +482,17 @@ async def predict(file: UploadFile = File(...)):
                 "severity_distribution": severity_counts,
                 "anomalous_records": int(anomalous_count),
                 "average_model_confidence": round(
-                    float(
-                        np.mean([
-                            record["Model_Confidence"]
-                            for record in output_records
-                        ])
-                    ),
+                    float(np.mean([
+                        record["Model_Confidence"]
+                        for record in output_records
+                    ])),
                     6,
                 ),
                 "average_risk_score": round(
-                    float(
-                        np.mean([
-                            record["Risk_Score"]
-                            for record in output_records
-                        ])
-                    ),
+                    float(np.mean([
+                        record["Risk_Score"]
+                        for record in output_records
+                    ])),
                     2,
                 ),
             },
