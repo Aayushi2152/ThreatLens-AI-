@@ -26,8 +26,9 @@ MAX_UPLOAD_BYTES = 25 * 1024 * 1024
 MAX_ROWS = 10_000
 ANOMALY_THRESHOLD = -0.034801
 
+# Correct production Vercel frontend URL
 PRODUCTION_FRONTEND_URL = (
-    "https://threatlens-2mqerka5d-aayushi2152.vercel.app"
+    "https://threatlens-a9k6op8z7-aayushi2152.vercel.app"
 )
 
 sys.path.insert(0, str(ROOT_DIR))
