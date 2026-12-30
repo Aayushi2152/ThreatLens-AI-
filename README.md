@@ -6,8 +6,17 @@ ThreatLens AI is a machine-learning-powered network intrusion detection and thre
 
 The platform allows security analysts to upload network-flow CSV files and investigate suspicious network activity through an interactive web interface.
 
+## Live Demo
 
----
+**Try ThreatLens AI:**[Open Live Dashboard](https://threatlens-a9k6op8z7-aayushi2152.vercel.app/)
+
+**Backend API:** [ThreatLens AI API](https://threatlens-ai-api-xgg0.onrender.com/)
+
+**API Documentation:** [Explore FastAPI Swagger Docs](https://threatlens-ai-api-xgg0.onrender.com/docs)
+
+**Backend Health:** [Check API Status](https://threatlens-ai-api-xgg0.onrender.com/health)
+
+The application is deployed using Vercel (frontend) and Render (backend). The free backend instance may take 50 seconds or more to wake up after inactivity.
 
 ## Key Features
 
@@ -201,57 +210,56 @@ Dataset preparation included:
 
 The CIC-IDS2017 dataset is not included in this repository. Obtain it from the official Canadian Institute for Cybersecurity dataset source and follow its applicable terms.
 
-
-## Project Structure 
-
+## Project Structure
 
 ThreatLens-AI/
 |
 +-- api/
-|   +-- main.py
+| +-- main.py
 |
 +-- artifacts/
-|   +-- xgboost_grouped.pkl
-|   +-- isolation_forest.pkl
-|   +-- xgboost_grouped_label_encoder.pkl
-|   +-- xgboost_grouped_feature_columns.pkl
-|   +-- isolation_forest_feature_columns.pkl
-|   +-- grouped_preprocessor.pkl
+| +-- xgboost_grouped.pkl
+| +-- isolation_forest.pkl
+| +-- xgboost_grouped_label_encoder.pkl
+| +-- xgboost_grouped_feature_columns.pkl
+| +-- isolation_forest_feature_columns.pkl
+| +-- grouped_preprocessor.pkl
 |
 +-- docs/
-|   +-- screenshots/
-|       +-- dashboard.png
-|       +-- attack-detection-1.png
-|       +-- attack-detection-2.png
-|       +-- benign-detection-1.png
-|       +-- benign-detection-2.png
-|       +-- benign-detection-3.png
+| +-- screenshots/
+| +-- dashboard.png
+| +-- attack-detection-1.png
+| +-- attack-detection-2.png
+| +-- benign-detection-1.png
+| +-- benign-detection-2.png
+| +-- benign-detection-3.png
 |
 +-- frontend/
-|   +-- src/
-|   |   +-- app/
-|   |       +-- page.tsx
-|   |       +-- layout.tsx
-|   |       +-- globals.css
-|   +-- package.json
-|   +-- package-lock.json
+| +-- src/
+| | +-- app/
+| | +-- page.tsx
+| | +-- layout.tsx
+| | +-- globals.css
+| +-- package.json
+| +-- package-lock.json
 |
 +-- reports/
-|   +-- evaluation/
-|   +-- model_comparison.md
-|   +-- generalization_analysis.md
+| +-- evaluation/
+| +-- model_comparison.md
+| +-- generalization_analysis.md
 |
 +-- src/
-|   +-- analyst/
-|   +-- evaluation/
-|   +-- explainability/
-|   +-- models/
-|   +-- preprocessing/
+| +-- analyst/
+| +-- evaluation/
+| +-- explainability/
+| +-- models/
+| +-- preprocessing/
 |
 +-- .gitignore
 +-- requirements.txt
 +-- README.md
-```
+
+````
 
 ## Installation and Local Setup
 
@@ -266,7 +274,7 @@ ThreatLens-AI/
 ```bash
 git clone https://github.com/Aayushi2152/ThreatLens-AI-.git
 cd ThreatLens-AI-
-```
+````
 
 ### 2. Set Up Python
 
